@@ -1,0 +1,36 @@
+delivery_fee = 50
+
+def process_order(order_amount):
+    
+    branch_discount = 20
+
+    def apply_discount():
+        nonlocal branch_discount  
+        global delivery_fee       
+
+      
+        branch_discount += 10
+        delivery_fee += 5
+
+       
+        total = (order_amount - branch_discount) + delivery_fee
+        return total
+
+   
+    return apply_discount()
+
+
+while True:
+    user_input = input("Enter order amount (or type 'exit' to stop): ")
+
+    if user_input.lower() == "exit":
+        print("Thank you for ordering!")
+        break
+
+    order_amount = float(user_input)
+
+    final_bill = process_order(order_amount)
+
+    print("Total Bill:", final_bill)
+    print("Current Delivery Fee:", delivery_fee)
+    print("-" * 30)
